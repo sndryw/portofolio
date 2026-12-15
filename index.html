@@ -16,18 +16,21 @@
   --wire:#1F5FBF; --amber:#E39B00; --amber-ink:#5A3C00; --btn:#18262D; --btn-ink:#FFFFFF;
   --head:'Archivo','Arial Narrow',Arial,sans-serif; --body:'IBM Plex Sans',system-ui,Arial,sans-serif;
 }
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{height:100%;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .wrap{max-width:980px;margin:0 auto;padding:0 22px}
-header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
-header.top b{font:800 18px var(--head)}
-nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink);text-decoration:underline}
-.hero{padding:6px 0 48px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#000;padding:16px clamp(22px,4vw,56px) 12px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:#000}
+header.top nav{display:flex;flex-wrap:wrap;gap:4px clamp(20px,3.2vw,44px);font-size:16px}
+header.top nav a{position:relative;display:block;white-space:nowrap;text-decoration:none;color:#fff;font-weight:500;line-height:1.25;padding-bottom:14px}
+header.top nav a::after{content:"";position:absolute;left:1px;bottom:0;width:6px;height:6px;border-radius:50%;background:var(--amber);opacity:0;transition:opacity .2s}
+header.top nav a.act::after{opacity:1}
+header.top nav a:hover{color:var(--amber);text-decoration:none}
+@media (max-width:700px){header.top nav{flex-wrap:nowrap;overflow-x:auto}}
+.hero{padding:30px 0 48px}
 h1{font:800 clamp(44px,9vw,92px)/.98 var(--head);letter-spacing:-.02em;margin:0 0 18px}
 .role{font:500 clamp(19px,3vw,24px)/1.35 var(--head);color:var(--muted);margin:0 0 30px;max-width:30em}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:20px 36px;align-items:end;margin-bottom:34px}
@@ -56,7 +59,8 @@ dialog p{margin:10px 0 0;text-align:center;color:var(--muted);font-size:14px;max
 .dot{width:12px;height:12px;border-radius:50%;background:#FFB81F;flex:none}
 .side h1{color:#fff;font-size:clamp(40px,5.2vw,80px);margin:0 0 16px}
 .side .role{color:rgba(255,255,255,.88);font-size:clamp(16px,1.6vw,21px);margin:0;max-width:26em}
-.content{padding:0 clamp(22px,4vw,56px);max-width:900px;min-width:0}
+.content{min-width:0}
+.content>main,.content>footer{margin-left:clamp(22px,4vw,56px);margin-right:clamp(22px,4vw,56px);max-width:900px}
 @media (max-width:860px){
   .split{display:block}
   .side{position:relative;height:min(82vh,680px)}
@@ -113,7 +117,7 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:14px;border-top:1px soli
 <div class="content">
 <header class="top">
   <nav aria-label="Navigasi utama">
-    <a href="#profil">Profil</a><a href="#kemampuan">Kemampuan</a><a href="#pengalaman">Pengalaman</a><a href="#pendidikan">Pendidikan</a><a href="#kontak">Kontak</a>
+    <a href="#profil">Profil</a><a href="#kemampuan">Kemampuan</a><a href="#pengalaman">Pengalaman</a><a href="#pendidikan">/a><a href="#kontak">Kontak</a>
   </nav>
 </header>
 
@@ -264,6 +268,17 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:14px;border-top:1px soli
     b.addEventListener('click',function(){var i=b.querySelector('img');zi.src=i.src;zi.alt=i.alt;dlg.showModal()});
   });
   dlg.addEventListener('click',function(){dlg.close()});
+  var links=Array.prototype.slice.call(document.querySelectorAll('header.top nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.innerHeight*0.35,cur=-1;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=y)cur=i});
+    links.forEach(function(a,i){
+      a.classList.toggle('act',i===cur);
+      if(i===cur){a.setAttribute('aria-current','true')}else{a.removeAttribute('aria-current')}
+    });
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
 })();
 </script>
 </body>
