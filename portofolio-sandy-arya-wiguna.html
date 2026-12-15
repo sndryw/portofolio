@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sandy Arya Wiguna – Portofolio PLC & Otomasi Industri</title>
+<meta name="claude:search" content="Portofolio pribadi satu halaman milik mahasiswa Mekatronika dan Kecerdasan Buatan yang fokus pada PLC dan otomasi industri. Berisi profil, kemampuan, pengalaman kerja, proyek, pendidikan, dan kontak. Tampilan seperti panel kontrol dengan diagram ladder interaktif (rangkaian self-holding START/STOP). Mirip CV online atau personal website teknisi otomasi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#ECEFEE; --panel:#FFFFFF; --ink:#18262D; --muted:#51616A; --line:#C4CDD0;
+  --wire:#1F5FBF; --amber:#E39B00; --amber-ink:#5A3C00; --btn:#18262D; --btn-ink:#FFFFFF;
+  --head:'Archivo','Arial Narrow',Arial,sans-serif; --body:'IBM Plex Sans',system-ui,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121B20; --panel:#1B272D; --ink:#E8EEF0; --muted:#9DAEB6; --line:#33444C;
+    --wire:#6FA3F2; --amber:#FFB81F; --amber-ink:#FFD98A; --btn:#E8EEF0; --btn-ink:#121B20;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121B20; --panel:#1B272D; --ink:#E8EEF0; --muted:#9DAEB6; --line:#33444C;
+  --wire:#6FA3F2; --amber:#FFB81F; --amber-ink:#FFD98A; --btn:#E8EEF0; --btn-ink:#121B20;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+header.top b{font:800 18px var(--head)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink);text-decoration:underline}
+.hero{padding:40px 0 56px}
+h1{font:800 clamp(44px,9vw,92px)/.98 var(--head);letter-spacing:-.02em;margin:0 0 18px}
+.role{font:500 clamp(19px,3vw,24px)/1.35 var(--head);color:var(--muted);margin:0 0 30px;max-width:30em}
+.ladder{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 18px 16px}
+.ladder svg{width:100%;height:auto;display:block;overflow:visible}
+.ladder .w{stroke:var(--muted);stroke-width:3;fill:none;transition:stroke .2s}
+.ladder .rail{stroke:var(--ink);stroke-width:5}
+.ladder text{fill:var(--ink);font:500 13px var(--body)}
+.ladder .dim{fill:var(--muted)}
+.ladder .coil{fill:var(--panel);stroke:var(--muted);stroke-width:3;transition:all .2s}
+.ladder.on .w{stroke:var(--amber)}
+.ladder.on .coil{fill:var(--amber);stroke:var(--amber)}
+.ladder.on .coiltxt{fill:var(--amber-ink)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+button{font:700 15px var(--head);border:0;border-radius:4px;padding:11px 20px;cursor:pointer;background:var(--btn);color:var(--btn-ink)}
+button.stop{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button:active{transform:translateY(1px)}
+.status{margin-left:auto;font-weight:500}
+.cap{color:var(--muted);font-size:15px;margin:10px 0 0;max-width:62ch}
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(28px,5vw,38px)/1.1 var(--head);margin:0 0 26px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 48px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+p{margin:0 0 14px;max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chips li{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--wire);padding:9px 14px;font-weight:500;border-radius:3px}
+.job{padding:0 0 34px}
+.job:last-child{padding-bottom:0}
+.job h3{font:700 21px/1.25 var(--head);margin:0 0 2px}
+.job .meta{color:var(--muted);margin:0 0 12px;font-size:15px}
+ul.pts{margin:0;padding-left:20px;max-width:68ch}
+ul.pts li{margin-bottom:7px}
+.edu{display:grid;gap:18px}
+.edu div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.edu b{font:700 19px var(--head)}
+.edu span{color:var(--muted)}
+.contact a{display:inline-block;font:700 clamp(20px,4vw,28px) var(--head);margin:0 0 6px;word-break:break-all}
+footer{padding:30px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <b>Sandy Arya Wiguna</b>
+  <nav aria-label="Navigasi utama">
+    <a href="#profil">Profil</a><a href="#kemampuan">Kemampuan</a><a href="#pengalaman">Pengalaman</a><a href="#pendidikan">Pendidikan</a><a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Sandy Arya Wiguna</h1>
+  <p class="role">Calon Automation Engineer. Mahasiswa Mekatronika dan Kecerdasan Buatan yang fokus pada PLC Programming dan Industrial Automation.</p>
+
+  <div class="ladder" id="ladder">
+    <svg viewBox="0 0 640 210" role="img" aria-label="Diagram ladder self-holding: tombol START dan kontak penahan paralel, melewati STOP, menuju koil motor">
+      <line class="rail" x1="20" y1="10" x2="20" y2="200"/>
+      <line class="rail" x1="620" y1="10" x2="620" y2="200"/>
+      <!-- main rung -->
+      <path class="w" d="M20 70 H100 M130 70 H210 M240 70 H330 M360 70 H470 M470 70 H620"/>
+      <!-- START contact (NO) -->
+      <line class="w" x1="100" y1="52" x2="100" y2="88"/><line class="w" x1="130" y1="52" x2="130" y2="88"/>
+      <!-- parallel branch -->
+      <path class="w" d="M60 70 V140 H100 M130 140 H190 V70"/>
+      <line class="w" x1="100" y1="122" x2="100" y2="158"/><line class="w" x1="130" y1="122" x2="130" y2="158"/>
+      <!-- STOP contact (NC) -->
+      <line class="w" x1="330" y1="52" x2="330" y2="88"/><line class="w" x1="360" y1="52" x2="360" y2="88"/>
+      <line class="w" x1="322" y1="92" x2="368" y2="48"/>
+      <!-- coil -->
+      <path class="w" d="M470 70 H490 M550 70 H620"/>
+      <circle class="coil" cx="520" cy="70" r="28"/>
+      <text class="coiltxt" x="520" y="75" text-anchor="middle">M</text>
+      <text x="115" y="38" text-anchor="middle">START</text>
+      <text x="115" y="184" text-anchor="middle">Kontak M</text>
+      <text x="345" y="38" text-anchor="middle">STOP</text>
+      <text x="520" y="116" text-anchor="middle">Motor</text>
+      <text class="dim" x="20" y="208" >+24V</text><text class="dim" x="620" y="208" text-anchor="end">0V</text>
+    </svg>
+    <div class="ctl">
+      <button type="button" id="start">Tekan START</button>
+      <button type="button" id="stop" class="stop">Tekan STOP</button>
+      <span class="status" id="status" aria-live="polite">Motor mati</span>
+    </div>
+    <p class="cap">Contoh rangkaian self-holding yang dipelajari di Ladder Diagram. Setelah START dilepas, kontak M menahan koil tetap menyala sampai STOP ditekan.</p>
+  </div>
+</div>
+
+<section id="profil">
+  <div class="grid">
+    <h2>Profil</h2>
+    <div>
+      <p>Saya mahasiswa Mekatronika dan Kecerdasan Buatan dengan minat pada PLC Programming dan Industrial Automation.</p>
+      <p>Saya memahami dasar hingga menengah pemrograman PLC Omron dengan CX-Programmer: perancangan Ladder Diagram, Timer &amp; Counter, dan Sequence Control. Saya juga memahami prinsip dasar sistem elektro-pneumatik, sensor, dan aktuator dalam otomasi industri.</p>
+      <p>Saya punya pengalaman praktik industri sebagai operator mesin CNC, mesin bubut, dan Quality Control. Saya analitis, suka memecahkan masalah, dan ingin terus mengembangkan kompetensi dalam merancang sistem otomasi industri.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kemampuan">
+  <div class="grid">
+    <h2>Kemampuan utama</h2>
+    <ul class="chips">
+      <li>PLC Programming</li><li>Industrial Automation</li><li>Control Systems</li>
+      <li>Electronics</li><li>Instrumentation</li><li>Engineering Software</li>
+      <li>Omron CX-Programmer</li><li>Ladder Diagram</li><li>Timer &amp; Counter</li>
+      <li>Sequence Control</li><li>Elektro-pneumatik</li><li>Sensor &amp; aktuator</li>
+    </ul>
+  </div>
+</section>
+
+<section id="pengalaman">
+  <div class="grid">
+    <h2>Pengalaman</h2>
+    <div>
+      <div class="job">
+        <h3>Proyek perancangan program PLC</h3>
+        <p class="meta">Project Experience, 2026</p>
+        <ul class="pts">
+          <li>Merancang program PLC dengan Ladder Diagram untuk mengendalikan urutan kerja sistem.</li>
+          <li>Menerapkan logika kontrol berdasarkan kondisi input dari sensor dan push button.</li>
+          <li>Mengintegrasikan output untuk mengendalikan aktuator sesuai urutan proses.</li>
+          <li>Menguji dan menganalisis program agar sistem bekerja sesuai kondisi yang dirancang.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Freelance IT Support, Network &amp; Server Infrastructure</h3>
+        <p class="meta">2026</p>
+        <ul class="pts">
+          <li>Terlibat dalam implementasi private cloud berbasis QNAP untuk penyimpanan dan pengelolaan data terpusat.</li>
+          <li>Mendukung konfigurasi Qsync agar file tersinkronisasi otomatis antara perangkat pengguna dan server.</li>
+          <li>Terlibat dalam konfigurasi VPN agar storage server dapat diakses dengan aman dari jaringan eksternal.</li>
+          <li>Membantu mengidentifikasi dan mengevaluasi masalah infrastruktur jaringan, termasuk pengelolaan kabel di ruang server.</li>
+          <li>Mempelajari pengelolaan server, jaringan lokal, dan sistem penyimpanan data.</li>
+        </ul>
+      </div>
+      <div class="job">
+        <h3>Machine Operator &amp; Quality Control Intern (PKL)</h3>
+        <p class="meta">2022 – 2023</p>
+        <ul class="pts">
+          <li>Mengoperasikan mesin CNC dan mesin bubut untuk mendukung manufaktur komponen.</li>
+          <li>Memahami tahapan pemesinan berdasarkan instruksi dan spesifikasi produksi.</li>
+          <li>Memeriksa kualitas produk agar sesuai standar yang ditetapkan.</li>
+          <li>Mengidentifikasi ketidaksesuaian dimensi dan cacat pada hasil produksi.</li>
+          <li>Menerapkan prosedur keselamatan dan kesehatan kerja (K3) di lingkungan produksi.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pendidikan">
+  <div class="grid">
+    <h2>Pendidikan</h2>
+    <div class="edu">
+      <div><b>Universitas Pendidikan Indonesia</b><span>2024 – sekarang</span><span style="flex-basis:100%">Mekatronika dan Kecerdasan Buatan</span></div>
+      <div><b>SMK Negeri 15 Kota Bekasi</b><span>2021 – 2024</span><span style="flex-basis:100%">Teknik Mekanik Industri</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak" class="contact">
+  <div class="grid">
+    <h2>Kontak</h2>
+    <div>
+      <p>Tertarik berdiskusi soal otomasi industri atau peluang magang dan kerja? Hubungi saya.</p>
+      <a href="mailto:sndryw.17@gmail.com">sndryw.17@gmail.com</a><br>
+      <a href="tel:+6282123609114">+62 821-2360-9114</a>
+      <p style="margin-top:10px;color:var(--muted)">Bekasi, Indonesia</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Sandy Arya Wiguna</footer>
+</div>
+
+<script>
+(function(){
+  var box=document.getElementById('ladder'),st=document.getElementById('status');
+  function set(on){
+    box.classList.toggle('on',on);
+    st.textContent=on?'Motor menyala (kontak M menahan)':'Motor mati';
+  }
+  document.getElementById('start').addEventListener('click',function(){set(true)});
+  document.getElementById('stop').addEventListener('click',function(){set(false)});
+})();
+</script>
+</body>
+</html>
